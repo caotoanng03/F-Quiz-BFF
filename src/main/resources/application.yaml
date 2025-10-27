@@ -1,0 +1,54 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: bff-service
+
+  security:
+    oauth2:
+      client:
+        registration:
+          auth-server:
+            client-id: bff-client
+            client-secret: secret
+            authorization-grant-type: authorization_code
+            redirect-uri: "http://localhost:8082/login/oauth2/code/auth-server"
+            scope:
+              - openid
+              - profile
+        provider:
+          auth-server:
+            issuer-uri: http://127.0.0.1:8081
+
+  cloud:
+    gateway:
+      routes:
+        - id: quiz-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/quiz/**
+          filters:
+            - TokenRelay=
+            - StripPrefix=1
+
+        - id: shortlink-service
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api/shortlink/**
+          filters:
+            - TokenRelay=
+            - StripPrefix=1
+
+backend:
+  services:
+    quiz-service-url: http://localhost:8083
+    shortlink-service-url: http://localhost:8084
+    auth-service-url: http://127.0.0.1:8081
+
+logging:
+  level:
+    org.springframework.security: TRACE
+    org.springframework.security.oauth2: TRACE
+    org.springframework.web.client: DEBUG
+    org.springframework.http: DEBUG
