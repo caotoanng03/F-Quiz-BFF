@@ -42,7 +42,7 @@ public class SecurityConfig {
             ClientRegistrationRepository clientRegistrationRepository) {
         OidcClientInitiatedLogoutSuccessHandler handler =
                 new OidcClientInitiatedLogoutSuccessHandler(clientRegistrationRepository);
-        handler.setPostLogoutRedirectUri("http://localhost:8082");
+        handler.setPostLogoutRedirectUri("{baseUrl}");
         return handler;
     }
 }

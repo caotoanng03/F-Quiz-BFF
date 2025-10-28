@@ -9,16 +9,16 @@ spring:
     oauth2:
       client:
         registration:
-          auth-server:
+          my-auth-server:
             client-id: bff-client
             client-secret: secret
             authorization-grant-type: authorization_code
-            redirect-uri: "http://localhost:8082/login/oauth2/code/auth-server"
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
             scope:
               - openid
               - profile
         provider:
-          auth-server:
+          my-auth-server:
             issuer-uri: http://127.0.0.1:8081
 
   cloud:
