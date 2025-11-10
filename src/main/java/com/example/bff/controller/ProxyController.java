@@ -34,8 +34,8 @@ public class ProxyController {
         return bffService.callQuizService(
                 servicePath,
                 HttpMethod.GET,
-                Object.class,
                 null,
+                Object.class,
                 authentication
         );
     }
